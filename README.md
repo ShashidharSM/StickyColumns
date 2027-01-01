@@ -30,7 +30,9 @@ Install Node.js and npm, then run `npm ci`. Run `npm run build` to generate `dis
 
 Run `npm test` for data and storage regressions, `npm run build:check` to check the HTML without writing it, and `npm run security:scan` for local freshness, security, and dependency integrity checks.
 
-With the `zip` command installed, run `npm run package` to build `dist/StickyColumns.zip`. The archive contains only `StickyColumns.html`, `LICENSE`, and the usage guide as `README.md`. Attach that archive when publishing a release. Generated files stay in `dist/`, outside Git.
+With the `zip` command installed, run `npm run package` to build `dist/StickyColumns.zip`. The archive contains only `StickyColumns.html`, `LICENSE`, and the usage guide as `README.md`. Generated files stay in `dist/`, outside Git.
+
+To publish a release, push a new version tag such as `v1.0.1` from the updated `main` branch. GitHub Actions runs the tests, builds and checks the ZIP, and attaches it to a new release after the checks pass. See the [release workflow](.github/workflows/release.yml).
 
 ## License
 
