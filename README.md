@@ -8,7 +8,7 @@ Click a column title or note text to edit it. Use **Reorder columns** on touch-f
 
 ## Run offline
 
-Open `StickyColumns.html` directly in your browser. The release includes its scripts and styles and makes no network requests to operate. The footer link opens an external site when clicked.
+Download `StickyColumns.zip` from the [release page](https://github.com/ShashidharSM/StickyColumns/releases) when available, then extract it and open `StickyColumns.html` directly in your browser. The package includes the HTML, the MIT license, and a short usage guide. The app runs offline without installation, a server, or a build. The footer link opens an external site when clicked.
 
 Board data and theme preferences use browser storage. Keep the file at the same location and use JSON exports for backups and transfers. Storage availability depends on your browser settings. If a save fails, export a copy before closing the page. If saved data cannot be read, the app protects the stored data and offers a download of the original when available. Import a valid backup to resume saving.
 
@@ -24,9 +24,13 @@ For valid legacy boards over those limits, **Preview recovery exports** can prep
 
 The recovery preview also repairs older saved boards that wrapped a known color in an array. It lists the conversion and keeps the original available. Import the repaired copy to resume saving.
 
-## Develop
+## Build and package
 
-Run `npm ci`, then `npm run build` to regenerate the standalone HTML from `src/`. Run `npm test` for data and storage regressions, `npm run build:check` to check the artifact without writing it, and `npm run security:scan` for the freshness, security, and dependency integrity checks.
+Install Node.js and npm, then run `npm ci`. Run `npm run build` to generate `dist/StickyColumns.html` from `src/`. You can open that file directly to try the build.
+
+Run `npm test` for data and storage regressions, `npm run build:check` to check the HTML without writing it, and `npm run security:scan` for local freshness, security, and dependency integrity checks.
+
+With the `zip` command installed, run `npm run package` to build `dist/StickyColumns.zip`. The archive contains only `StickyColumns.html`, `LICENSE`, and the usage guide as `README.md`. Attach that archive when publishing a release. Generated files stay in `dist/`, outside Git.
 
 ## License
 

@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 
 const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
 const [html, template, app, board, manifestText, lockText] = await Promise.all([
-  "StickyColumns.html", "src/template.html", "src/app.jsx", "src/board.mjs",
+  "dist/StickyColumns.html", "src/template.html", "src/app.jsx", "src/board.mjs",
   "package.json", "package-lock.json",
 ].map(read));
 

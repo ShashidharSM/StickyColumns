@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 
@@ -23,12 +23,18 @@ const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
   .map(([, body]) => "'sha256-" + createHash("sha256").update(body).digest("base64") + "'");
 const policy = `default-src 'none'; script-src ${hashes.join(" ")}; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'`;
 const release = html.replace("<head>", () => '<head>\n  <meta http-equiv="Content-Security-Policy" content="' + policy + '">');
-const target = new URL("../StickyColumns.html", import.meta.url);
+const dist = new URL("../dist/", import.meta.url);
+const target = new URL("StickyColumns.html", dist);
 if (process.argv.includes("--check")) {
-  if (!(await readFile(target)).equals(Buffer.from(release))) {
-    throw new Error("StickyColumns.html is stale. Run npm run build.");
+  const existing = await readFile(target).catch(error => {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  });
+  if (!existing?.equals(Buffer.from(release))) {
+    throw new Error("dist/StickyColumns.html is missing or stale. Run npm run build.");
   }
-  console.log("StickyColumns.html matches the current source.");
+  console.log("dist/StickyColumns.html matches the current source.");
 } else {
+  await mkdir(dist, { recursive: true });
   await writeFile(target, release);
 }
