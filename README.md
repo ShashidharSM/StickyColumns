@@ -1,43 +1,37 @@
-# StickyColumns - A One Page Organizer
+# StickyColumns
 
-Organize sticky notes in columns. 100% local (no servers), React + CDN, single file.
+A standalone sticky-note board for organizing tasks. Add, rename, color, and reorder up to 10 columns. Edit notes, drag them between columns, switch themes, and import or export a board as JSON. Columns have a fixed width and shrink only on very narrow screens. The available board width limits new columns. Existing columns wrap onto additional rows when space is tight.
 
-Sticky Columns is a simple board to manage and plan your tasks; this is a standalone board I use to track my projects and tasks as a freelancer. Your data is saved locally, and resources are fetched from CDN, elminitaing any prior setup. 
-Works best on a wide screen monitor - Responsive version coming soon.
+## Use the board
 
-## Features
-- Add/rename/delete columns (max 10), drag to reorder
-- Add/edit/delete notes, drag between columns
-- Export/Import board JSON
-- Dark mode (auto + toggle)
+Click a column title or note text to edit it. Use **Reorder columns** on touch-first devices or reach it with Tab on desktop. Use **Change Status** to move a note with a keyboard or touch. Desktop drag-and-drop also works. Deleting a populated column asks for confirmation.
 
-## Use
-- Open `StickyColumns.html` in your browser.
-- Data is stored in `localStorage` under `sticky-columns:v1`.
-- Theme is stored in `localStorage` under `sticky-columns:theme`.
+## Run offline
 
-## Setup Instructions
-### Quick Run (needs internet for the CDN scripts):
-1) Save this file as index.html
-2) Double-click to open in your browser
+Download `StickyColumns.zip` from the [release page](https://github.com/ShashidharSM/StickyColumns/releases) when available, then extract it and open `StickyColumns.html` directly in your browser. The package includes the HTML, the MIT license, and a short usage guide. The app runs offline without installation, a server, or a build. The footer link opens an external site when clicked.
 
-### Local/Offline Options:
-#### Option A: Keep single-file workflow using local vendor scripts
-   - Download these files next to index.html:
-     - react.production.min.js (React 18 UMD)
-     - react-dom.production.min.js (ReactDOM 18 UMD)
-     - babel.min.js (babel-standalone)
-   - Replace the three <script> tags at the top to point to the local copies.
+Board data and theme preferences use browser storage. Keep the file at the same location and use JSON exports for backups and transfers. Storage availability depends on your browser settings. If a save fails, export a copy before closing the page. If saved data cannot be read, the app protects the stored data and offers a download of the original when available. Import a valid backup to resume saving.
 
-#### Option B: "No Babel" build (faster, no CDN) – if you’re comfortable with a one-time build:
-   - Create a folder and run:  npm create vite@latest sticky-columns -- --template react
-     - Move the JSX into /src (e.g., App.jsx). Remove the Babel CDN from index.html.
-     - Run:  npm install  &&  npm run build
-     - Open dist/index.html in a browser (fully offline).
+Note text saves when you leave the editor or press Ctrl/Cmd+Enter. When the editing tab closes or reloads, open **Recover note drafts** to copy a draft or restore it as a new note. If you close a tab before its board saves, open **Recover pending board saves** to resume or download the pending copy. When a tab reports a save conflict, export its board before reloading. Simultaneous saves are serialized where Web Locks are available. Other browsers still autosave and check for stale data, but that check can miss simultaneous writes. Following an abrupt exit, those browsers can take up to five minutes to offer recovery.
 
-## Privacy
-All data is stored in localStorage under key "sticky-columns:v1". Theme preference stored in "sticky-columns:theme".
+Pending saves use a compact revision where Web Crypto is available. Other browsers may need more storage for recovery. If the app warns that it could not back up a pending save, export the board before closing the tab.
+
+## Import and export
+
+Importing a valid file prompts before replacing the current board. Invalid or cancelled imports preserve the current board. JSON files can be up to 2 MiB, with at most 10 columns and 1,000 notes total. Column names allow 256 characters, note text 10,000, and IDs 128. Lengths use JavaScript string units. Exports are plain JSON and may contain private notes.
+
+For valid legacy boards over those limits, **Preview recovery exports** can prepare numbered, importable parts from up to 16 MiB, 100 columns, and 10,000 notes. The preview shows five parts at a time. Long notes are split into consecutive notes, and full titles that exceed the title limit are included as note text. Parts import individually. The original remains available to download if the preview reaches a limit.
+
+The recovery preview also repairs older saved boards that wrapped a known color in an array. It lists the conversion and keeps the original available. Import the repaired copy to resume saving.
+
+## Build and package
+
+Install Node.js and npm, then run `npm ci`. Run `npm run build` to generate `dist/StickyColumns.html` from `src/`. You can open that file directly to try the build.
+
+Run `npm test` for data and storage regressions, `npm run build:check` to check the HTML without writing it, and `npm run security:scan` for local freshness, security, and dependency integrity checks.
+
+With the `zip` command installed, run `npm run package` to build `dist/StickyColumns.zip`. The archive contains only `StickyColumns.html`, `LICENSE`, and the usage guide as `README.md`. Attach that archive when publishing a release. Generated files stay in `dist/`, outside Git.
 
 ## License
-MIT © 2025 Shashi Sreedhara
 
+MIT © 2025 Shashi Sreedhara
