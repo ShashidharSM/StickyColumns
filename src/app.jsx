@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   BoardLimitError, COLORS, PALETTE, MAX_COLS, LIMITS, RECOVERY_BYTES, parseBoard, readBoard, readPendingBoard,
@@ -791,6 +791,7 @@ function App({ initial, initialRevision }){
 }
 
 function Column({ column, onColDragEnd, onRename, onDraftEdit, onColor, onDelete, onAddNote, onDropNote, onAllowNoteDrop, onColDragStart, onColDragOver, onColDrop, children }){
+  const titleInputId = useId();
   const [editing, setEditing] = useState(false);
   const titleRef = useRef(null);
   const [name, setName] = useState(column.name);
@@ -799,7 +800,7 @@ function Column({ column, onColDragEnd, onRename, onDraftEdit, onColor, onDelete
     <div className="col" onDragOver={onColDragOver} onDrop={onColDrop}>
       <div className="col-header" draggable onDragStart={onColDragStart} onDragEnd={onColDragEnd} title="Drag header to move column">
         {editing ? (
-          <input className="field col-title" maxLength={LIMITS.name} value={name}
+          <input id={titleInputId} className="field col-title" maxLength={LIMITS.name} value={name}
             onChange={event => { onDraftEdit(); setName(event.target.value); }}
             onBlur={()=> { setEditing(false); onRename(name.trim() || column.name); }}
             onKeyDown={e=> { if(e.key==='Enter'){ e.currentTarget.blur(); requestAnimationFrame(() => titleRef.current?.focus()); } }} autoFocus />
@@ -821,6 +822,7 @@ function Column({ column, onColDragEnd, onRename, onDraftEdit, onColor, onDelete
 }
 
 function NoteCard({ note, color, destinations, onMove, onDelete, draftPrefix, onDraft, onChange, ...dragProps }){
+  const noteInputId = useId();
   const [editing, setEditing] = useState(note.text.trim()==="");
   const editRef = useRef(null);
   const draftKey = useRef(null);
@@ -829,7 +831,7 @@ function NoteCard({ note, color, destinations, onMove, onDelete, draftPrefix, on
   return (
     <div className="note" style={{ backgroundColor: PALETTE[color][0], borderColor: PALETTE[color][1] }} {...dragProps}>
       {editing ? (
-        <textarea aria-label="Note text" maxLength={LIMITS.text} className="field"
+        <textarea id={noteInputId} aria-label="Note text" maxLength={LIMITS.text} className="field"
           style={{width:'100%', border:'1px solid rgba(0,0,0,0.06)'}}
           value={text} placeholder="Type your note..." rows={3} autoFocus
           onChange={event => {
@@ -869,8 +871,9 @@ function NoteCard({ note, color, destinations, onMove, onDelete, draftPrefix, on
 }
 
 function ColumnSelect({ label, placeholder = label, columns, onSelect, className }) {
+  const selectId = useId();
   return (
-    <select className={className} aria-label={label} value="" onChange={event => onSelect(event.target.value)}>
+    <select id={selectId} className={className} aria-label={label} value="" onChange={event => onSelect(event.target.value)}>
       <option value="" disabled>{placeholder}</option>
       {columns.map(column => <option key={column.id} value={column.id}>{column.name}</option>)}
     </select>
